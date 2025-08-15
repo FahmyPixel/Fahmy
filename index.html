@@ -22,7 +22,7 @@
     <section class="glass rounded-2xl shadow-2xl p-6 border border-white/10">
       <div class="flex flex-col items-center text-center gap-3">
         <!-- صورة شخصية (اختيارى): غيّر الرابط للصورة الخاصة بك -->
-        <img src="https://avatars.githubusercontent.com/u/89596645?s=400&u=2c1deb546196b1513d5936851d1749fd9b075646&v=4" alt="صورة" class="w-24 h-24 rounded-full ring-4 ring-white/20 object-cover" />
+        <img src="https://avatars.githubusercontent.com/u/89596645?s=400&u=15d0cffbbab2c65116344db709af63f287b4b535&v=4 " alt="صورة" class="w-24 h-24 rounded-full ring-4 ring-white/20 object-cover" />
         <h1 class="text-2xl font-bold tracking-tight">Fahmy Hassan</h1>
         <p class="text-white/80 text-sm">Translator 🇩🇪 | Gamer 🎮 | Content Creator</p>
       </div>
@@ -137,47 +137,19 @@
         <!-- أضف المزيد حسب الحاجة: TikTok, Snapchat, موقعك, بريد... -->
       </div>
 
-      <!-- QR Code -->
-      <div class="mt-8 bg-white/10 rounded-xl p-4 border border-white/10">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-semibold">الباركود (QR) للصفحة</h2>
-          <button id="downloadBtn" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full">تحميل كصورة</button>
+      <!-- باركود الموقع -->
+      <div style="display: flex; justify-content: center; align-items: center; padding: 40px;">
+        <div style="text-align: center; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <p style="margin-bottom: 15px; font-size: 16px; color: black;">📱 امسح الباركود لزيارة موقعي</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://fahmypixel.github.io/Fahmy/" 
+              alt="QR Code" width="200" height="200" 
+              style="border: 2px solid #000; border-radius: 12px;">
         </div>
-        <div class="flex justify-center">
-          <img id="qrImg" alt="QR" class="w-48 h-48 rounded-lg bg-white p-2 shadow" />
-        </div>
-        <p class="text-white/70 text-xs mt-3 text-center">إمسح الكود لفتح نفس هذه الصفحة</p>
       </div>
 
       <footer class="mt-6 text-center text-white/70 text-xs">
         Created by Fahmy Hassan &copy; 2025 All Rights Reserved
       </footer>
-    </section>
-  </main>
 
-  <script>
-    // توليد صورة QR باستخدام Google Chart API على رابط الصفحة الحالية
-    function setQR() {
-      const url = encodeURIComponent(window.location.href);
-      const size = Math.min(512, Math.max(256, Math.floor(window.innerWidth * 0.4)));
-      const src = `https://chart.googleapis.com/chart?cht=qr&chs=${size}x${size}&chl=${url}`;
-      const img = document.getElementById('qrImg');
-      img.src = src;
-      img.dataset.qrSrc = src; // للاستخدام عند التحميل
-    }
-    setQR();
-    window.addEventListener('resize', setQR);
-
-    // تنزيل صورة الـ QR
-    document.getElementById('downloadBtn').addEventListener('click', async () => {
-      const url = document.getElementById('qrImg').dataset.qrSrc;
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'qr.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    });
-  </script>
 </body>
 </html>
